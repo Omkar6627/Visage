@@ -1,0 +1,152 @@
+@use '@angular/material' as mat;
+@use './styles/tokens' as *;
+@use './styles/components' as *;
+
+@include mat.core();
+
+// Material palette — kept to tint Material components; app-level color
+// should come from the CSS-variable token layer (styles/_tokens.scss).
+$primary: mat.define-palette(mat.$indigo-palette, 600, 400, 800);
+$accent:  mat.define-palette(mat.$blue-palette, 500);
+$theme:   mat.define-light-theme((
+  color:      (primary: $primary, accent: $accent),
+  typography: mat.define-typography-config(
+    $font-family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+  ),
+  density: -1,
+));
+
+@include mat.all-component-themes($theme);
+
+// ── Fonts — served locally, no internet required ─────────────────────────
+@import 'material-icons/iconfont/material-icons.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+// ── Reset + base ──────────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  line-height: var(--lh-base);
+  color: var(--text);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--text-link); text-decoration: none; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: var(--fw-semibold); letter-spacing: -0.015em; color: var(--text); }
+h1 { font-size: var(--fs-24); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-20); line-height: var(--lh-tight); }
+h3 { font-size: var(--fs-16); line-height: var(--lh-tight); }
+
+p { margin: 0; }
+
+// ── Focus ring (accessible, app-wide) ─────────────────────────────────────
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+// ── Scrollbar (subtle, consistent) ────────────────────────────────────────
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-faint); background-clip: padding-box; border: 2px solid transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+
+// ── Skeleton loader primitive ─────────────────────────────────────────────
+@keyframes ws-skeleton-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--bg-sunken) 0%,
+    var(--bg-hover) 50%,
+    var(--bg-sunken) 100%
+  );
+  background-size: 800px 100%;
+  animation: ws-skeleton-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+.skeleton--text   { height: 12px; margin: 6px 0; }
+.skeleton--title  { height: 18px; margin: 6px 0; border-radius: var(--radius-xs); }
+.skeleton--thumb  { height: 120px; border-radius: var(--radius-md); }
+.skeleton--circle { border-radius: 50%; aspect-ratio: 1/1; }
+
+// ── Material component overrides (hook into CSS vars) ─────────────────────
+.mat-mdc-card {
+  background: var(--bg-surface) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-e1) !important;
+  border: 1px solid var(--border-subtle);
+}
+
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-button {
+  border-radius: var(--radius-md) !important;
+  letter-spacing: 0 !important;
+  font-weight: var(--fw-medium) !important;
+}
+
+.mat-mdc-form-field {
+  font-family: var(--font-sans);
+}
+
+.mat-mdc-snack-bar-container {
+  &.toast-ok {
+    --mdc-snackbar-container-color: var(--success);
+    --mdc-snackbar-supporting-text-color: #ffffff;
+    --mat-snack-bar-button-color: #ffffff;
+  }
+  &.toast-err {
+    --mdc-snackbar-container-color: var(--danger);
+    --mdc-snackbar-supporting-text-color: #ffffff;
+    --mat-snack-bar-button-color: #ffffff;
+  }
+  &.toast-info {
+    --mdc-snackbar-container-color: var(--bg-inverse);
+    --mdc-snackbar-supporting-text-color: #ffffff;
+    --mat-snack-bar-button-color: #a5b4fc;
+  }
+  .mdc-snackbar__surface { border-radius: var(--radius-md) !important; }
+}
+
+// ── Utility classes ───────────────────────────────────────────────────────
+.u-muted { color: var(--text-muted); }
+.u-faint { color: var(--text-faint); }
+.u-mono  { font-family: var(--font-mono); font-size: 12px; }
+.u-row   { display: flex; align-items: center; gap: var(--space-2); }
+.u-col   { display: flex; flex-direction: column; gap: var(--space-2); }
+.u-spacer { flex: 1; }
+
+// Reduced motion
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

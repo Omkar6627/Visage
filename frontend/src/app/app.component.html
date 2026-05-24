@@ -1,0 +1,40 @@
+<header class="app-bar">
+  <div class="app-bar-left">
+    <a routerLink="/" class="brand" aria-label="Visage home">
+      <mat-icon class="brand-logo">auto_awesome</mat-icon>
+      <span>Visage</span>
+    </a>
+
+    <a routerLink="/"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }"
+       class="nav-link">
+      <mat-icon>photo_library</mat-icon>
+      <span>All Shoots</span>
+    </a>
+  </div>
+
+  <div class="app-bar-right">
+    <!-- License status badge -->
+    <span class="license-badge"
+          *ngIf="licenseStatus$ | async as s"
+          [class.valid]="s.isValid"
+          [class.invalid]="!s.isValid"
+          routerLink="/settings"
+          title="License: {{ s.state }}">
+      <mat-icon>{{ s.isValid ? 'verified' : 'warning' }}</mat-icon>
+      <span>{{ s.isValid ? (s.plan === 'credits' ? s.creditsRemaining + ' credits' : s.plan) : 'No license' }}</span>
+    </span>
+
+    <a class="nav-link icon-only"
+       routerLink="/settings"
+       routerLinkActive="active"
+       title="Settings">
+      <mat-icon>settings</mat-icon>
+    </a>
+  </div>
+</header>
+
+<main class="app-main">
+  <router-outlet></router-outlet>
+</main>

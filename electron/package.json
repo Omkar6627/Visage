@@ -1,0 +1,57 @@
+{
+  "name": "visage",
+  "version": "1.0.0",
+  "description": "Wedding photo sorting desktop app",
+  "main": "main.js",
+  "scripts": {
+    "start":   "electron .",
+    "pack":    "electron-builder --dir",
+    "dist":    "electron-builder",
+    "dist:win": "electron-builder --win"
+  },
+  "build": {
+    "appId":       "com.visage.app",
+    "productName": "Visage",
+    "copyright":   "Copyright © 2025",
+    "directories": {
+      "output": "../dist-electron"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../Visage.Api/publish",
+        "to":   "backend",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "../frontend/dist/browser",
+        "to":   "frontend/dist/browser",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick":           false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon":      "assets/icon.ico",
+      "uninstallerIcon":    "assets/icon.ico",
+      "installerHeaderIcon":"assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName":       "Visage"
+    }
+  },
+  "devDependencies": {
+    "electron":         "^30.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}

@@ -1,0 +1,305 @@
+// Global UI primitives. Components should use these instead of redefining.
+// Scoped styles in components may override tokens where needed, but structure
+// classes (.btn, .card, .chip, .page) stay global for consistency.
+
+// ── Page / layout ─────────────────────────────────────────────────────────
+.page {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-app);
+}
+.page-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-10);
+}
+.page-inner--narrow {
+  max-width: 680px;
+}
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.page-header h1 { margin: 0 0 4px; font-size: var(--fs-24); letter-spacing: -0.02em; }
+.page-header p  { font-size: var(--fs-13); color: var(--text-muted); }
+.page-actions   { display: flex; gap: var(--space-2); }
+
+// ── Buttons ───────────────────────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease),
+              border-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease),
+              transform var(--dur-fast) var(--ease);
+  white-space: nowrap;
+  user-select: none;
+
+  mat-icon {
+    font-size: 18px !important;
+    width: 18px  !important;
+    height: 18px !important;
+    line-height: 18px !important;
+  }
+
+  &:disabled, &[disabled] { opacity: 0.55; cursor: not-allowed; }
+  &:active:not(:disabled):not([disabled]) { transform: translateY(1px); }
+}
+.btn-sm { height: 28px; padding: 0 var(--space-3); font-size: var(--fs-12); }
+.btn-lg { height: 40px; padding: 0 var(--space-5); font-size: var(--fs-14); }
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  &:hover:not(:disabled):not([disabled]) { background: var(--accent-hover); }
+}
+.btn-ghost {
+  background: var(--bg-surface);
+  color: var(--text);
+  border-color: var(--border);
+  &:hover:not(:disabled):not([disabled]) { background: var(--bg-hover); border-color: var(--border-strong); }
+}
+.btn-subtle {
+  background: transparent;
+  color: var(--text-muted);
+  &:hover:not(:disabled):not([disabled]) { background: var(--bg-hover); color: var(--text); }
+}
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+  &:hover:not(:disabled):not([disabled]) { filter: brightness(1.05); }
+}
+.btn-danger-ghost {
+  background: var(--bg-surface);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+  &:hover:not(:disabled):not([disabled]) { background: var(--danger-soft); }
+}
+
+// Icon-only button
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+
+  mat-icon {
+    font-size: 18px !important; width: 18px !important; height: 18px !important;
+    line-height: 18px !important;
+  }
+
+  &:hover { background: var(--bg-hover); color: var(--text); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+.icon-btn--sm { width: 26px; height: 26px; mat-icon { font-size: 16px !important; width: 16px !important; height: 16px !important; } }
+.icon-btn--danger:hover { background: var(--danger-soft); color: var(--danger); }
+
+// ── Card ──────────────────────────────────────────────────────────────────
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-e1);
+}
+.card-pad { padding: var(--space-5); }
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.card-header h2 { margin: 0; font-size: var(--fs-16); }
+.card-header p  { margin: 2px 0 0; font-size: var(--fs-12); color: var(--text-muted); }
+.card-body { padding: var(--space-5); }
+.card-footer {
+  display: flex; justify-content: flex-end; gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-sunken);
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+// ── Chip ──────────────────────────────────────────────────────────────────
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+
+  mat-icon { font-size: 12px !important; width: 12px !important; height: 12px !important; line-height: 12px !important; }
+}
+.chip-accent  { background: var(--accent-soft); color: var(--accent); }
+.chip-success { background: var(--success-soft); color: var(--success); }
+.chip-warn    { background: var(--warn-soft); color: var(--warn); }
+.chip-danger  { background: var(--danger-soft); color: var(--danger); }
+
+// ── Badge (count) ─────────────────────────────────────────────────────────
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px; height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  font-size: var(--fs-11);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+// ── State panels (empty / error / tip) ────────────────────────────────────
+.state-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+
+  > mat-icon { font-size: 32px; width: 32px; height: 32px; color: var(--text-faint); flex-shrink: 0; }
+  h3 { margin: 0 0 4px; font-size: var(--fs-15); }
+  p  { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+
+  &--error > mat-icon { color: var(--danger); }
+  &--success > mat-icon { color: var(--success); }
+  &--tight { padding: var(--space-4); }
+}
+.state-panel__actions { margin-left: auto; display: flex; gap: var(--space-2); }
+
+// ── Tip callout ───────────────────────────────────────────────────────────
+.callout {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--info-soft);
+  color: var(--info);
+  font-size: var(--fs-13);
+
+  mat-icon { font-size: 18px !important; width: 18px !important; height: 18px !important; flex-shrink: 0; margin-top: 1px; }
+  strong { font-weight: var(--fw-semibold); color: var(--text); }
+
+  &--warn    { background: var(--warn-soft);    color: var(--warn);    }
+  &--success { background: var(--success-soft); color: var(--success); }
+}
+
+// ── KBD ───────────────────────────────────────────────────────────────────
+.kbd {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.3;
+}
+
+// ── Field label / hint ────────────────────────────────────────────────────
+.field-label {
+  display: block;
+  font-size: var(--fs-12);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+// ── Section label ("SHOOT", "CLUSTERS" etc.) ──────────────────────────────
+.section-label {
+  display: block;
+  font-size: 10px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+// ── Pager ─────────────────────────────────────────────────────────────────
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+.pager-status {
+  font-size: var(--fs-13);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+// ── Spin ──────────────────────────────────────────────────────────────────
+.spin { animation: ws-spin 0.9s linear infinite; }
+@keyframes ws-spin { to { transform: rotate(360deg); } }
+
+// ── Grid helpers ──────────────────────────────────────────────────────────
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+// ── Back link ─────────────────────────────────────────────────────────────
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+
+  mat-icon { font-size: 18px !important; width: 18px !important; height: 18px !important; }
+  &:hover { background: var(--bg-hover); color: var(--text); }
+}
+
+// ── code ──────────────────────────────────────────────────────────────────
+code {
+  background: var(--bg-sunken);
+  border-radius: var(--radius-xs);
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}

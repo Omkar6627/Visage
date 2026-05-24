@@ -1,0 +1,103 @@
+// Design tokens — single source of truth for the UI layer.
+// Components must read from these CSS variables, never literal hex.
+
+:root {
+  // ── Surfaces ────────────────────────────────────────────────────────────
+  --bg-app:        #f7f8fa;
+  --bg-sunken:     #eef0f4;
+  --bg-surface:    #ffffff;
+  --bg-raised:     #ffffff;
+  --bg-hover:      #f1f3f7;
+  --bg-active:     #e8ecf3;
+  --bg-inverse:    #0f172a;
+
+  // ── Borders ─────────────────────────────────────────────────────────────
+  --border-subtle: #eceff4;
+  --border:        #e1e5ec;
+  --border-strong: #cbd2dc;
+  --border-focus:  #6366f1;
+
+  // ── Text ────────────────────────────────────────────────────────────────
+  --text:          #0f172a;
+  --text-muted:    #475569;
+  --text-faint:    #94a3b8;
+  --text-inverse:  #f8fafc;
+  --text-link:     #4f46e5;
+
+  // ── Accent (indigo — calm, modern, enterprise) ──────────────────────────
+  --accent:        #4f46e5;
+  --accent-hover:  #4338ca;
+  --accent-soft:   #eef2ff;
+  --accent-soft-strong: #e0e7ff;
+  --on-accent:     #ffffff;
+
+  // ── Semantic ────────────────────────────────────────────────────────────
+  --success:       #059669;
+  --success-soft:  #d1fae5;
+  --warn:          #b45309;
+  --warn-soft:     #fef3c7;
+  --danger:        #dc2626;
+  --danger-soft:   #fee2e2;
+  --info:          #2563eb;
+  --info-soft:     #dbeafe;
+
+  // ── Radii ───────────────────────────────────────────────────────────────
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  // ── Spacing scale (4px base) ────────────────────────────────────────────
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  // ── Elevation ───────────────────────────────────────────────────────────
+  --shadow-e0: 0 0 0 1px var(--border);
+  --shadow-e1: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px var(--border-subtle);
+  --shadow-e2: 0 2px 6px rgba(15, 23, 42, 0.06), 0 0 0 1px var(--border-subtle);
+  --shadow-e3: 0 8px 24px rgba(15, 23, 42, 0.10), 0 0 0 1px var(--border-subtle);
+  --shadow-focus: 0 0 0 3px rgba(99, 102, 241, 0.25);
+
+  // ── Motion ──────────────────────────────────────────────────────────────
+  --dur-fast:  120ms;
+  --dur-base:  180ms;
+  --dur-slow:  280ms;
+  --ease:      cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  // ── Layout ──────────────────────────────────────────────────────────────
+  --header-h: 56px;
+  --sidebar-w: 260px;
+
+  // ── Typography ──────────────────────────────────────────────────────────
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-28: 28px;
+
+  --lh-tight: 1.25;
+  --lh-base:  1.5;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+  --fw-bold:    700;
+}

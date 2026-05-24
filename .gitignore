@@ -1,0 +1,58 @@
+# ----- .NET / Visual Studio / Rider -----
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+*.pdb
+*.dll
+*.exe
+*.userprefs
+*.log
+TestResults/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+publish/
+
+# ----- Local DB / secrets -----
+appsettings.*.local.json
+*.db
+*.db-shm
+*.db-wal
+
+# ----- Node / Angular -----
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/coverage/
+electron/node_modules/
+installer/node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ----- Electron / installer output -----
+dist-electron/
+installer/*.exe
+**/publish/
+
+# ----- ML models & local test media (large binaries, not source) -----
+*.onnx
+*.jpg
+*.jpeg
+*.png
+!frontend/src/**/*.png
+!frontend/src/**/*.jpg
+!electron/assets/*
+
+# ----- IDE / editor / OS -----
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----- Misc -----
+*.tmp
+*.bak
